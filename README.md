@@ -259,3 +259,11 @@ This project demonstrates practical experience with:
 GitHub: [mahender-techh](https://github.com/mahender-techh)
 
 Repository: [employee-management-api](https://github.com/mahender-techh/employee-management-api)
+
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+
+This generates a cryptographically secure random key.
+
+Example output (sample only):
+N6V7q3QmZx8Lk2Pp9R...
+
