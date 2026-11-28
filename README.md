@@ -1,100 +1,261 @@
 # Employee Management API
 
-## 1. Project Overview
+A RESTful Employee Management API built using **Python, FastAPI, SQLAlchemy, and SQLite**.
 
-The Employee Management API is a learning project developed using Python and FastAPI.
+This project demonstrates backend API development, database persistence, CRUD operations, request validation, and API key-based authentication.
 
-The purpose of this project is to understand important backend development concepts through a simple employee management application.
-
-The project focuses on backend technology and engineering practices rather than complicated business logic.
-
-## 2. Project Objectives
-
-- Learn Python backend development
-- Understand REST API principles
-- Implement employee CRUD operations
-- Connect the application to a database
-- Maintain data persistence
-- Implement input validation
-- Learn security fundamentals
-- Handle exceptions properly
-- Implement application logging
-- Write unit and API tests
-- Follow a clean project structure
-- Use Git and GitHub for version control
-
-## 3. Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| FastAPI | Backend framework |
-| Pydantic | Data validation |
-| SQLite | Initial database |
-| SQLAlchemy | Database ORM |
-| Alembic | Database migrations |
-| Pytest | Testing |
-| Git | Version control |
-| GitHub | Source code repository |
-
-## 4. Functional Requirements
-
-The application will support the following operations:
+## Features
 
 - Create an employee
 - Retrieve all employees
 - Retrieve an employee by ID
-- Update employee information
+- Update employee details
 - Delete an employee
+- SQLite database persistence
+- SQLAlchemy ORM integration
+- Pydantic request and response validation
+- API key authentication using `X-API-Key`
+- Interactive API documentation using Swagger UI
 
-## 5. Employee Data Model
+## Technology Stack
 
-The employee record will contain:
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming language |
+| FastAPI | REST API framework |
+| SQLAlchemy | ORM and database operations |
+| SQLite | Database |
+| Pydantic | Data validation and serialization |
+| Uvicorn | ASGI server |
+| python-dotenv | Environment variable management |
 
-- Employee ID
-- Employee name
-- Department
-- Designation
-- Email
-- Created timestamp
-- Updated timestamp
+## Project Structure
 
-## 6. Backend Engineering Areas
+```text
+employee-management-api/
+│
+├── app/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── database.py
+│   ├── models.py
+│   ├── schemas.py
+│   └── security.py
+│
+├── .env                 # Local secrets - not committed
+├── .gitignore
+├── employees.db         # SQLite database - not committed
+├── requirements.txt
+└── README.md
+```
 
-This project will cover:
+## Prerequisites
 
-- Python fundamentals
-- Lists and dictionaries
-- Functions and modules
-- Object-oriented programming
+Install the following before running the application:
+
+- Python 3.10 or later
+- pip
+- Git
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mahender-techh/employee-management-api.git
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd employee-management-api
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the virtual environment
+
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Configuration
+
+Create a `.env` file in the project root.
+
+```env
+EMPLOYEE_API_KEY=your-secret-api-key
+```
+
+Replace the placeholder with your own generated API key.
+
+The `.env` file contains sensitive information and must not be committed to GitHub.
+
+## Run the Application
+
+Start the FastAPI server:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+The application will be available at:
+
+```text
+http://127.0.0.1:8000
+```
+
+## API Documentation
+
+FastAPI provides interactive Swagger documentation.
+
+Open:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Use Swagger UI to explore and test the API endpoints.
+
+## API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Home |
+| GET | `/health` | Health check |
+| POST | `/employees` | Create employee |
+| GET | `/employees` | Get all employees |
+| GET | `/employees/{employee_id}` | Get employee by ID |
+| PUT | `/employees/{employee_id}` | Update employee |
+| DELETE | `/employees/{employee_id}` | Delete employee |
+
+Employee endpoints require API key authentication.
+
+## API Authentication
+
+The API uses API key authentication through the HTTP request header:
+
+```text
+X-API-Key: your-secret-api-key
+```
+
+### Swagger Authorization
+
+1. Open `/docs`.
+2. Click the **Authorize** button.
+3. Enter your API key.
+4. Click **Authorize**.
+5. Execute the protected employee endpoints.
+
+Requests without a valid API key return:
+
+```http
+401 Unauthorized
+```
+
+## Example Employee Request
+
+### Create Employee
+
+**POST** `/employees`
+
+Request body:
+
+```json
+{
+  "name": "John Doe",
+  "email": "john@example.com",
+  "department": "IT",
+  "salary": 60000
+}
+```
+
+### Successful Response
+
+```json
+{
+  "id": 1,
+  "name": "John Doe",
+  "email": "john@example.com",
+  "department": "IT",
+  "salary": 60000
+}
+```
+
+## Database
+
+The application uses SQLite for data persistence.
+
+Database file:
+
+```text
+employees.db
+```
+
+SQLAlchemy is used to interact with the database through the Employee model.
+
+Employee records remain stored in the database after the application is stopped and restarted.
+
+## HTTP Status Codes
+
+| Status Code | Description |
+|---|---|
+| 200 | Successful request |
+| 201 | Resource created, if configured |
+| 401 | Missing or invalid API key |
+| 404 | Employee not found |
+| 422 | Request validation error |
+| 500 | Internal server error |
+
+## Security Notes
+
+- API keys are stored in environment variables.
+- `.env` is excluded from version control.
+- Database files containing employee data are excluded from version control.
+- Protected endpoints require the `X-API-Key` header.
+
+**Important:** API key authentication is intended as a basic learning and internal access-control mechanism. For production applications, use HTTPS and consider proper user authentication, authorization, and secure secret management.
+
+## Git Workflow
+
+```bash
+git add .
+git commit -m "Update employee management API"
+git push origin main
+```
+
+Ensure sensitive files such as `.env`, `.venv`, and `employees.db` are excluded before committing.
+
+## Learning Objectives
+
+This project demonstrates practical experience with:
+
 - REST API development
-- Database persistence
-- SQL and ORM
-- Input validation
-- Security
-- Exception handling
-- Logging
-- Unit testing
-- API testing
-- Debugging
-- Git workflow
-- Application configuration
+- FastAPI routing and dependencies
+- CRUD operations
+- SQLAlchemy ORM
+- SQLite database integration
+- Pydantic validation
+- API key authentication
+- Swagger API testing
+- Git and GitHub version control
 
-## 7. Database
+## Author
 
-SQLite will be used initially to understand database persistence.
+**Mahender Yadav**
 
-The application will store employee records in a database so that data remains available after the application is restarted.
+GitHub: [mahender-techh](https://github.com/mahender-techh)
 
-## 8. Project Learning Approach
-
-The project will be developed incrementally.
-
-Each concept will be learned, implemented, tested and documented before moving to the next stage.
-
-## 9. Project Status
-
-Initial repository setup completed.
-
-Development will proceed through Python fundamentals, CRUD operations, FastAPI, database integration, security, logging and testing.
-
+Repository: [employee-management-api](https://github.com/mahender-techh/employee-management-api)
